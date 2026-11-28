@@ -8,7 +8,6 @@ import {
   AlertTriangle,
   Database,
   Info,
-  ChevronDown,
   X,
   Activity,
   ShieldCheck,
@@ -323,11 +322,15 @@ export default function RiskPrioritization() {
 
         <div>
 
-          <h1 className="text-2xl font-bold text-slate-900">
+          <p className="text-sm font-medium text-blue-100">
+            Engineering Assessment
+          </p>
+
+          <h1 className="text-2xl font-bold text-white mt-1">
             Risk Prioritization
           </h1>
 
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-blue-100 mt-1">
             Evaluate failure modes, consequence dimensions and
             engineering priorities.
           </p>
@@ -336,7 +339,7 @@ export default function RiskPrioritization() {
 
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 rounded-lg text-sm font-semibold hover:bg-slate-50"
+          className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
         >
           <RefreshCw size={16} />
           Refresh
@@ -391,7 +394,7 @@ export default function RiskPrioritization() {
 
       <div className="bg-white border border-slate-200 rounded-xl p-5">
 
-        <h2 className="font-bold text-slate-900">
+        <h2 className="text-lg font-bold text-slate-900">
           Risk Assessment Matrix
         </h2>
 
@@ -535,7 +538,7 @@ export default function RiskPrioritization() {
 
           <Activity size={19} className="text-blue-600" />
 
-          <h2 className="font-bold text-slate-900">
+          <h2 className="text-lg font-bold text-slate-900">
             Multi-Dimensional Consequence Assessment
           </h2>
 
@@ -592,7 +595,7 @@ export default function RiskPrioritization() {
 
         <div className="p-5 border-b border-slate-100">
 
-          <h2 className="font-bold text-slate-900">
+          <h2 className="text-lg font-bold text-slate-900">
             Prioritized Risk Register
           </h2>
 
@@ -659,7 +662,7 @@ export default function RiskPrioritization() {
 
         <div className="overflow-x-auto">
 
-          <table className="w-full text-sm text-left">
+          <table className="w-full text-[13px] text-left">
 
             <thead className="bg-slate-50 text-slate-500">
 

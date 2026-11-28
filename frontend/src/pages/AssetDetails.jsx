@@ -45,7 +45,10 @@ function SectionHeading({ icon: Icon, title, count }) {
         <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
           <Icon size={18} />
         </div>
-        <h2 className="font-semibold text-slate-800">{title}</h2>
+
+        <h2 className="font-semibold text-slate-800">
+          {title}
+        </h2>
       </div>
 
       {count !== undefined && (
@@ -67,6 +70,7 @@ function MetricCard({ label, value, icon: Icon }) {
 
         <div>
           <p className="text-sm text-slate-500">{label}</p>
+
           <p className="mt-1 text-2xl font-bold text-slate-800">
             {value}
           </p>
@@ -117,7 +121,7 @@ function AssetDetails({ assetId, onBack }) {
       <div>
         <button
           onClick={onBack}
-          className="mb-5 flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800"
+          className="mb-5 flex items-center gap-2 text-sm font-medium text-blue-100 hover:text-white"
         >
           <ArrowLeft size={17} />
           Back to Asset Inventory
@@ -154,7 +158,7 @@ function AssetDetails({ assetId, onBack }) {
       <div>
         <button
           onClick={onBack}
-          className="mb-4 flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800"
+          className="mb-4 flex items-center gap-2 text-sm font-medium text-blue-100 hover:text-white"
         >
           <ArrowLeft size={17} />
           Back to Asset Inventory
@@ -162,15 +166,15 @@ function AssetDetails({ assetId, onBack }) {
 
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm text-slate-500">
-              Asset management / Asset details
+            <p className="text-sm font-medium text-blue-100">
+              Asset Management / Asset Details
             </p>
 
-            <h1 className="mt-1 text-2xl font-bold text-slate-800">
+            <h1 className="mt-1 text-2xl font-bold text-white">
               {asset.name}
             </h1>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-blue-100">
               Asset Code: {asset.asset_code}
             </p>
           </div>
@@ -183,6 +187,7 @@ function AssetDetails({ assetId, onBack }) {
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-5 flex items-center gap-2">
           <Database size={19} className="text-blue-600" />
+
           <h2 className="font-semibold text-slate-800">
             Asset Information
           </h2>

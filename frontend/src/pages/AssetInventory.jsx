@@ -181,32 +181,33 @@ function AssetInventory() {
   return (
     <div>
       {/* Page heading */}
-      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <p className="text-sm text-slate-500">
-            Equipment management
-          </p>
+       {/* Page heading */}
+<div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+  <div>
+    <p className="text-sm font-medium text-blue-100">
+      Equipment Management
+    </p>
 
-          <h1 className="mt-1 text-2xl font-bold text-slate-800">
-            Asset Inventory
-          </h1>
+    <h1 className="mt-1 text-2xl font-bold text-white">
+      Asset Inventory
+    </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
-            View and manage registered electrical equipment.
-          </p>
-        </div>
+    <p className="mt-1 text-sm text-blue-100">
+      View and manage registered electrical equipment.
+    </p>
+  </div>
 
-        <button
-          onClick={() => {
-            setFormError('')
-            setShowForm(true)
-          }}
-          className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
-        >
-          <Plus size={18} />
-          Add Asset
-        </button>
-      </div>
+  <button
+    onClick={() => {
+      setFormError('')
+      setShowForm(true)
+    }}
+    className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
+  >
+    <Plus size={18} />
+    Add Asset
+  </button>
+</div>
 
       {/* Asset count cards */}
       <div className="mb-6 grid gap-4 sm:grid-cols-2">

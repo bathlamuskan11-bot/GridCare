@@ -224,12 +224,6 @@ export default function Diagnostics() {
       String(measurement.id) === String(selectedMeasurementId)
   )
 
-  const relevantRisks = risks.filter(
-    (risk) =>
-      !selectedMeasurement ||
-      String(risk.asset_id) === String(selectedMeasurement.asset_id)
-  )
-
   const relevantMeasurements = measurements.filter(
     (measurement) =>
       !selectedRisk ||
@@ -379,11 +373,15 @@ export default function Diagnostics() {
       {/* Page heading */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <p className="text-sm font-medium text-blue-100">
+            Testing & Analysis
+          </p>
+
+          <h1 className="text-2xl font-bold text-white mt-1">
             Diagnostics & Evidence
           </h1>
 
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-blue-100 mt-1">
             Manage diagnostic measurements, connect evidence to risk assessments,
             and analyse measurement trends.
           </p>
@@ -392,7 +390,7 @@ export default function Diagnostics() {
         <div className="flex gap-2">
           <button
             onClick={fetchData}
-            className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 rounded-lg text-sm font-semibold hover:bg-slate-50"
+            className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 bg-white rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50"
           >
             <RefreshCw size={16} />
             Refresh

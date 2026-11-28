@@ -119,12 +119,18 @@ export default function Substations() {
 
   return (
     <div className="space-y-6">
+      {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">
+          <p className="text-sm font-medium text-blue-100">
+            Infrastructure Management
+          </p>
+
+          <h1 className="mt-1 text-2xl font-bold text-white">
             Substations
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+
+          <p className="mt-1 text-sm text-blue-100">
             Manage substations and their associated electrical assets.
           </p>
         </div>
@@ -141,19 +147,22 @@ export default function Substations() {
         </button>
       </div>
 
+      {/* Error Message */}
       {error && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           {error}
         </div>
       )}
 
+      {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm text-slate-500">Total Substations</p>
             <Building2 className="text-blue-600" size={22} />
           </div>
-          <p className="mt-3 text-3xl font-bold text-slate-800">
+
+          <p className="mt-3 text-[28px] font-bold text-slate-800">
             {substations.length}
           </p>
         </div>
@@ -163,18 +172,21 @@ export default function Substations() {
             <p className="text-sm text-slate-500">Associated Assets</p>
             <Database className="text-emerald-600" size={22} />
           </div>
-          <p className="mt-3 text-3xl font-bold text-slate-800">
+
+          <p className="mt-3 text-[28px] font-bold text-slate-800">
             {assets.filter((asset) => asset.substation_id != null).length}
           </p>
         </div>
       </div>
 
+      {/* Substation Register */}
       <div className="rounded-xl border border-slate-200 bg-white">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
           <div>
-            <h2 className="font-semibold text-slate-800">
+            <h2 className="text-lg font-semibold text-slate-800">
               Substation Register
             </h2>
+
             <p className="mt-1 text-xs text-slate-500">
               {filteredSubstations.length} matching substations
             </p>
@@ -186,6 +198,7 @@ export default function Substations() {
                 size={16}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
+
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -196,7 +209,7 @@ export default function Substations() {
 
             <button
               onClick={fetchData}
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50"
               title="Refresh"
             >
               <RefreshCw size={17} />
@@ -211,16 +224,18 @@ export default function Substations() {
         ) : filteredSubstations.length === 0 ? (
           <div className="p-10 text-center">
             <Building2 className="mx-auto text-slate-300" size={36} />
+
             <p className="mt-3 font-medium text-slate-700">
               No substations found
             </p>
+
             <p className="mt-1 text-sm text-slate-500">
               Add a substation or change your search.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-[13px]">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-5 py-4">Substation</th>
@@ -238,8 +253,10 @@ export default function Substations() {
                         <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
                           <Building2 size={18} />
                         </div>
+
                         <div>
                           {substation.name}
+
                           <p className="text-xs font-normal text-slate-400">
                             ID: {substation.id}
                           </p>
@@ -274,14 +291,16 @@ export default function Substations() {
         )}
       </div>
 
+      {/* Add Substation Modal */}
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
           <div className="w-full max-w-lg rounded-xl bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 p-5">
               <div>
-                <h2 className="font-semibold text-slate-800">
+                <h2 className="text-lg font-semibold text-slate-800">
                   Add New Substation
                 </h2>
+
                 <p className="mt-1 text-xs text-slate-500">
                   Enter the substation details.
                 </p>
@@ -300,6 +319,7 @@ export default function Substations() {
                 <label className="mb-1 block text-sm font-medium text-slate-700">
                   Substation Name
                 </label>
+
                 <input
                   name="name"
                   value={formData.name}
@@ -314,6 +334,7 @@ export default function Substations() {
                 <label className="mb-1 block text-sm font-medium text-slate-700">
                   Location
                 </label>
+
                 <input
                   name="location"
                   value={formData.location}
@@ -328,6 +349,7 @@ export default function Substations() {
                 <label className="mb-1 block text-sm font-medium text-slate-700">
                   Voltage Level
                 </label>
+
                 <input
                   name="voltage_level"
                   value={formData.voltage_level}
@@ -339,11 +361,13 @@ export default function Substations() {
               </div>
 
               {formError && (
-                <p className="text-sm text-red-600">{String(
-                  Array.isArray(formError)
-                    ? formError.map((item) => item.msg).join(', ')
-                    : formError
-                )}</p>
+                <p className="text-sm text-red-600">
+                  {String(
+                    Array.isArray(formError)
+                      ? formError.map((item) => item.msg).join(', ')
+                      : formError
+                  )}
+                </p>
               )}
 
               <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">

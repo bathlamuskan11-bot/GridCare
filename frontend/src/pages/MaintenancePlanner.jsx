@@ -272,11 +272,15 @@ export default function MaintenancePlanner() {
       {/* Page heading */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <p className="text-sm font-medium text-blue-100">
+            Operations Management
+          </p>
+
+          <h1 className="text-2xl font-bold text-white mt-1">
             Maintenance Planner
           </h1>
 
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-blue-100 mt-1">
             Schedule, track and manage electrical asset maintenance activities.
           </p>
         </div>
@@ -284,7 +288,7 @@ export default function MaintenancePlanner() {
         <div className="flex gap-2">
           <button
             onClick={fetchData}
-            className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 rounded-lg text-sm font-semibold hover:bg-white"
+            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
             <RefreshCw size={16} />
             Refresh
@@ -392,7 +396,7 @@ export default function MaintenancePlanner() {
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
 
         <div className="p-5 border-b border-slate-100">
-          <h2 className="font-bold text-slate-900">
+          <h2 className="text-lg font-bold text-slate-900">
             Maintenance Schedule
           </h2>
 
@@ -402,7 +406,7 @@ export default function MaintenancePlanner() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
+          <table className="w-full text-[13px] text-left">
 
             <thead className="bg-slate-50 text-slate-500">
               <tr>
