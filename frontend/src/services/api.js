@@ -32,6 +32,7 @@ export const createAsset = async (assetData) => {
   const response = await api.post('/assets/', assetData)
   return response.data
 }
+
 export const getAssetOverview = async (assetId) => {
   const response = await api.get(`/assets/${assetId}/overview/`)
   return response.data
@@ -68,6 +69,7 @@ export const getRiskAssessmentEvidence = async (assessmentId) => {
   )
   return response.data
 }
+
 export const createMaintenancePlan = async (planData) => {
   const response = await api.post('/maintenance-plans/', planData)
   return response.data
@@ -80,6 +82,23 @@ export const updateMaintenancePlan = async (planId, updateData) => {
   )
   return response.data
 }
+
+// ==========================================
+// MAINTENANCE HISTORY
+// ==========================================
+
+// Fetch all historical maintenance records
+export const getMaintenanceRecords = async () => {
+  const response = await api.get('/maintenance-records/')
+  return response.data
+}
+
+// Create a historical maintenance record
+export const createMaintenanceRecord = async (recordData) => {
+  const response = await api.post('/maintenance-records/', recordData)
+  return response.data
+}
+
 export const getSubstations = async () => {
   const response = await api.get('/substations/')
   return response.data

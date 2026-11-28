@@ -9,8 +9,52 @@ import {
   CalendarDays,
   Database,
   Info,
+  Clock,
 } from 'lucide-react'
 import { getAssetOverview } from '../services/api'
+
+// Calculate asset age from installation date
+function calculateAssetAge(installationDate) {
+  if (!installationDate) return 'Not available'
+
+  const datePart = String(installationDate).slice(0, 10)
+  const parts = datePart.split('-').map(Number)
+
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    return 'Not available'
+  }
+
+  const [year, month, day] = parts
+  const installation = new Date(year, month - 1, day)
+  const today = new Date()
+
+  if (
+    installation.getFullYear() !== year ||
+    installation.getMonth() !== month - 1 ||
+    installation.getDate() !== day
+  ) {
+    return 'Not available'
+  }
+
+  if (installation > today) return 'Check date'
+
+  let totalMonths =
+    (today.getFullYear() - year) * 12 +
+    (today.getMonth() - (month - 1))
+
+  if (today.getDate() < day) {
+    totalMonths--
+  }
+
+  const years = Math.floor(totalMonths / 12)
+  const months = totalMonths % 12
+
+  if (years === 0 && months === 0) return 'Less than 1 mo'
+  if (months === 0) return `${years} yr`
+  if (years === 0) return `${months} mo`
+
+  return `${years} yr ${months} mo`
+}
 
 function Badge({ value }) {
   const normalized = value?.toLowerCase()
@@ -151,6 +195,8 @@ function AssetDetails({ assetId, onBack }) {
     summary = {},
   } = overview
 
+  const assetAge = calculateAssetAge(asset.installation_date)
+
   return (
     <div className="space-y-6">
 
@@ -230,6 +276,16 @@ function AssetDetails({ assetId, onBack }) {
           </div>
 
           <div>
+            <p className="text-xs text-slate-500">Asset Age</p>
+            <p className="mt-1 font-semibold text-blue-700">
+              {assetAge}
+            </p>
+            <p className="mt-1 text-xs text-slate-400">
+              Calculated from installation date
+            </p>
+          </div>
+
+          <div>
             <p className="text-xs text-slate-500">Substation ID</p>
             <p className="mt-1 font-semibold text-slate-800">
               {asset.substation_id}
@@ -253,7 +309,13 @@ function AssetDetails({ assetId, onBack }) {
       </div>
 
       {/* Summary cards */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <MetricCard
+          label="Asset Age"
+          value={assetAge}
+          icon={Clock}
+        />
+
         <MetricCard
           label="Diagnostic Measurements"
           value={summary.total_diagnostic_measurements ?? diagnostic_measurements.length}

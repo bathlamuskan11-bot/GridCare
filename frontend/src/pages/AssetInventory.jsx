@@ -13,6 +13,62 @@ import {
 import { getAssets, createAsset } from '../services/api'
 import AssetDetails from './AssetDetails'
 
+// Calculate asset age using its installation date
+function calculateAssetAge(installationDate) {
+  if (!installationDate) return 'Not available'
+
+  // Handle date-only values such as 2016-06-12
+  const datePart = String(installationDate).slice(0, 10)
+  const parts = datePart.split('-').map(Number)
+
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    return 'Not available'
+  }
+
+  const [year, month, day] = parts
+
+  const installation = new Date(year, month - 1, day)
+  const today = new Date()
+
+  // Validate the date
+  if (
+    installation.getFullYear() !== year ||
+    installation.getMonth() !== month - 1 ||
+    installation.getDate() !== day
+  ) {
+    return 'Not available'
+  }
+
+  if (installation > today) {
+    return 'Check date'
+  }
+
+  let totalMonths =
+    (today.getFullYear() - year) * 12 +
+    (today.getMonth() - (month - 1))
+
+  if (today.getDate() < day) {
+    totalMonths--
+  }
+
+  const years = Math.floor(totalMonths / 12)
+  const months = totalMonths % 12
+
+  if (years === 0 && months === 0) {
+    return 'Less than 1 mo'
+  }
+
+  if (months === 0) {
+    return `${years} yr`
+  }
+
+  if (years === 0) {
+    return `${months} mo`
+  }
+
+  return `${years} yr ${months} mo`
+}
+
 // Status badge component
 function StatusBadge({ value }) {
   const normalized = value?.toLowerCase()
@@ -181,33 +237,32 @@ function AssetInventory() {
   return (
     <div>
       {/* Page heading */}
-       {/* Page heading */}
-<div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-  <div>
-    <p className="text-sm font-medium text-blue-100">
-      Equipment Management
-    </p>
+      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <p className="text-sm font-medium text-blue-100">
+            Equipment Management
+          </p>
 
-    <h1 className="mt-1 text-2xl font-bold text-white">
-      Asset Inventory
-    </h1>
+          <h1 className="mt-1 text-2xl font-bold text-white">
+            Asset Inventory
+          </h1>
 
-    <p className="mt-1 text-sm text-blue-100">
-      View and manage registered electrical equipment.
-    </p>
-  </div>
+          <p className="mt-1 text-sm text-blue-100">
+            View and manage registered electrical equipment.
+          </p>
+        </div>
 
-  <button
-    onClick={() => {
-      setFormError('')
-      setShowForm(true)
-    }}
-    className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
-  >
-    <Plus size={18} />
-    Add Asset
-  </button>
-</div>
+        <button
+          onClick={() => {
+            setFormError('')
+            setShowForm(true)
+          }}
+          className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
+        >
+          <Plus size={18} />
+          Add Asset
+        </button>
+      </div>
 
       {/* Asset count cards */}
       <div className="mb-6 grid gap-4 sm:grid-cols-2">
@@ -308,17 +363,18 @@ function AssetInventory() {
           </h3>
 
           <p className="mt-1 text-xs text-slate-400">
-            Asset information retrieved from the GridCare database.
+            Asset age is calculated automatically from the installation date.
           </p>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[850px] text-left text-sm">
+          <table className="w-full min-w-[1000px] text-left text-sm">
             <thead className="bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-5 py-4">Asset Code</th>
                 <th className="px-5 py-4">Asset Name</th>
                 <th className="px-5 py-4">Asset Type</th>
+                <th className="px-5 py-4">Asset Age</th>
                 <th className="px-5 py-4">Manufacturer</th>
                 <th className="px-5 py-4">Condition</th>
                 <th className="px-5 py-4">Criticality</th>
@@ -331,7 +387,7 @@ function AssetInventory() {
               {loading ? (
                 <tr>
                   <td
-                    colSpan="8"
+                    colSpan="9"
                     className="px-5 py-12 text-center text-slate-400"
                   >
                     Loading assets...
@@ -340,7 +396,7 @@ function AssetInventory() {
               ) : filteredAssets.length === 0 ? (
                 <tr>
                   <td
-                    colSpan="8"
+                    colSpan="9"
                     className="px-5 py-12 text-center text-slate-400"
                   >
                     No matching assets found.
@@ -362,6 +418,10 @@ function AssetInventory() {
 
                     <td className="px-5 py-4 text-slate-600">
                       {asset.asset_type}
+                    </td>
+
+                    <td className="px-5 py-4 font-medium text-slate-700">
+                      {calculateAssetAge(asset.installation_date)}
                     </td>
 
                     <td className="px-5 py-4 text-slate-600">
