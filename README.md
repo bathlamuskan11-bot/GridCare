@@ -1,15 +1,19 @@
 # GridCare – Electrical Asset Inventory & Maintenance Planner
 
-GridCare is a full-stack web application designed to organize electrical asset information, record condition assessments, prioritize potential risks, and plan maintenance activities.
+GridCare is a full-stack web application designed to help organize electrical asset information, monitor equipment condition, maintain diagnostic and maintenance records, and prioritize potential risks across utility substations.
+
+The application provides a centralized interface for tracking electrical assets and supporting maintenance planning through structured information and risk-based screening.
 
 ## Features
 
-- Dashboard for an overview of electrical assets and maintenance information.
-- Asset inventory and equipment details.
-- Asset health and condition tracking.
-- Diagnostic measurement records.
-- Risk prioritization.
-- Maintenance planning and status tracking.
+- **Dashboard:** Overview of registered assets, equipment condition, risk assessments, and maintenance activities.
+- **Asset Inventory:** Register and manage electrical equipment, including asset type, manufacturer, installation date, age, condition, criticality, and substation association.
+- **Asset Health:** Monitor equipment condition and review asset-specific information.
+- **Diagnostics & Evidence:** Record diagnostic measurements and associate supporting evidence with risk assessments.
+- **Risk Prioritization:** Organize potential failure risks using likelihood and consequence assessments.
+- **Maintenance Planner:** Create and track planned maintenance activities.
+- **Maintenance History:** Record previously performed maintenance activities, including inspection, repair, testing, and reported failures.
+- **Substation Management:** Organize assets according to their associated substations.
 
 ## Technology Stack
 
@@ -17,7 +21,7 @@ GridCare is a full-stack web application designed to organize electrical asset i
 - React
 - Vite
 - JavaScript
-- CSS
+- CSS / Tailwind CSS (if used in the project)
 
 **Backend**
 - Python
@@ -25,7 +29,7 @@ GridCare is a full-stack web application designed to organize electrical asset i
 - SQLAlchemy
 
 **Database**
-- SQLite (development configuration, if applicable)
+- SQLite (development configuration)
 
 ## Project Structure
 
@@ -33,10 +37,12 @@ GridCare is a full-stack web application designed to organize electrical asset i
 GridCare/
 ├── backend/
 │   ├── app/
+│   ├── requirements.txt
 │   └── ...
 ├── frontend/
 │   ├── src/
 │   ├── public/
+│   ├── package.json
 │   └── ...
 ├── .gitignore
 └── README.md
@@ -50,47 +56,47 @@ GridCare/
 - Node.js and npm
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/bathlamuskan11-bot/GridCare.git
 cd GridCare
 ```
 
-### 2. Start the backend
+### 2. Set Up the Backend
 
-Open a terminal:
+Open a terminal in the project directory:
 
 ```bash
 cd backend
 python -m venv .venv
 ```
 
-Activate the environment on Windows:
+Activate the virtual environment on Windows (PowerShell):
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Start the FastAPI server:
+Start the FastAPI development server:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-The backend API documentation should be available at:
+The backend API documentation will be available at:
 
 http://127.0.0.1:8000/docs
 
-### 3. Start the frontend
+### 3. Set Up the Frontend
 
-Open another terminal:
+Open a second terminal in the project directory:
 
 ```bash
 cd frontend
@@ -102,11 +108,11 @@ Open the local URL displayed by Vite in your browser.
 
 ## Project Purpose
 
-GridCare demonstrates the application of software engineering to electrical asset management. It aims to make asset information, condition records, risk indicators, and maintenance activities easier to organize and monitor.
+GridCare demonstrates how software engineering can be applied to electrical asset management. It brings together asset information, condition assessments, diagnostic records, risk indicators, and maintenance activities in one application.
 
 ## Future Enhancements
 
-- Historical asset health trends.
+- Historical asset health trends and analytics.
 - More advanced diagnostic analytics.
 - Role-based access control.
 - Production database integration.
@@ -114,4 +120,4 @@ GridCare demonstrates the application of software engineering to electrical asse
 
 ## Disclaimer
 
-GridCare is an educational prototype. Its risk indicators are intended for demonstration and decision support, not as a substitute for professional electrical inspection or engineering judgment.
+GridCare is an educational prototype. Its risk indicators are intended for demonstration and decision-support purposes only. They do not replace professional electrical inspection, detailed engineering analysis, or engineering judgment.
