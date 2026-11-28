@@ -53,8 +53,8 @@ GridCare/
 ### Prerequisites
 
 - Python (version used here-Python 3.14.10)
-- Node.js and npm (npm --version :11.20.0, node --version :v26.13.1)
-- Git
+- Node.js and npm (npm --version : 11.20.0, node --version : v26.13.1)
+- Git (git version 2.56.1.windows.1)
 
 ### 1. Clone the Repository
 
